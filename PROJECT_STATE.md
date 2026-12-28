@@ -1,60 +1,48 @@
-# 项目状态中枢（PROJECT_STATE.md）
+# 游戏进度看板（PROJECT_STATE.md）
 
-> **跨会话/跨 AI 唯一进度真相**。每次进入新阶段、完成定稿（`LOCKED`）或切换当前 Story/Bug 时，AI 必须同步更新本文件。
+> **跨会话唯一进度真相**。每次进入新步骤、完成自动体检、完成 Git 存档或用户试玩确认后，AI 必须同步更新本文件。
 
 ---
 
-## 1. 项目基础配置（Stage 0 初始化）
+## 1. 游戏基础配置（Step 0 初始化）
 
 | 配置项 | 当前值 | 说明 |
 | :--- | :--- | :--- |
-| **项目名称** | `待填写` | 一句话项目名称 |
-| **项目分级** | `待定级 (L1 / L2 / L3)` | L1 微型原型 / L2 无UI系统 / L3 全栈业务系统 |
-| **当前所处阶段** | `Stage 0` | 如 `Stage 1`、`Stage 5 & Stage 6`（并行）、`Stage 8 (M1)` |
-| **项目管理工具 (Tracker)** | `待选择 (tapd / github / none)` | TAPD 走 MCP；GitHub 走 `gh` CLI 或 MCP |
-| **Tracker 项目标识** | `待填写` | TAPD 填 `workspace_id`；GitHub 填 `owner/repo` |
-| **UI 设计工具** | `待选择 (stitch / none)` | L3 默认 `stitch`；L1/L2 填 `none` |
-| **Stitch Project ID** | `待填写 / N/A` | 关联的 Stitch 项目 ID |
-| **标准验证命令** | `待填写` | Stage 6 / M0 锁定（如 `npm test && npm run build`），Stage 8 必跑 |
-| **多 Agent 角色绑定** | `待确认（Stage 0 填写）` | 填写本机 `agent-cast` 成员名及已授权备选顺位（示例：`Lead: antigravity \| Advisor: astra → opus \| Worker: sol, neon`）；未确认前不自动外发 |
-| **并行与审计策略** | `并发上限: 2 \| 审计: 按风险分级` | L1 填 `单线程 / 按需`；L2/L3 见 `WORKFLOW.md` 第五节 |
+| **游戏名称** | `待填写` | 一句话名称（Step 0 时同步写入 `starter/project.godot` 的 `config/name`，防污染真实存档） |
+| **项目体量** | `待选择 (原型 1-3天 / 小游戏 1-4周)` | 决定是否单建计划清单 |
+| **维度与兼容模式** | `2D (默认) \| Compatibility` | 可选 `2D / 3D`；导出网页版必须用 `Compatibility` |
+| **目标发布平台** | `待选择 (仅本地玩 / Windows / Web)` | 决定 Step 4 的导出方式 |
+| **Godot 路径与版本** | `待自动探测` | 由 `verify.ps1` 自动探测并记录（推荐 4.3+，至少 4.2+ 才支持 `--quit-after`） |
+| **当前所处步骤** | `Step 0` | `Step 0` ~ `Step 4` |
 
 ---
 
-## 2. 阶段门禁状态表
+## 2. 进度里程碑状态表
 
-状态枚举：`PENDING`（未开始）｜`IN_PROGRESS`（编写中）｜`IN_REVIEW`（待用户定稿）｜`LOCKED`（用户已定稿冻结）｜`SKIPPED`（按分级裁剪跳过）
+状态枚举：`待开始`｜`进行中`｜`待试玩确认`｜`已完成`
 
-| 阶段 | 阶段名称 | 状态 | 定稿产物路径 | 定稿日期 |
-| :--- | :--- | :--- | :--- | :--- |
-| Stage 0 | 项目启动与定级 | `PENDING` | `PROJECT_STATE.md` | - |
-| Stage 1 | 需求访谈 | `PENDING` | `docs/01_requirements.md` *(L1 为 `docs/SPEC.md`)* | - |
-| Stage 2 | 业务时序图 | `PENDING` | `docs/02_sequence.md` | - |
-| Stage 3 | PRD 规格说明书 | `PENDING` | `docs/03_prd.md` | - |
-| Stage 4 | UI 规划说明书 | `PENDING` | `docs/04_ui_spec.md` | - |
-| Stage 5 | UI 视觉设计 | `PENDING` | `ui/` & `docs/DESIGN.md` | - |
-| Stage 6 | 技术方案与数据模型 | `PENDING` | `docs/06_tech_spec.md` *(L1 为 `SKIPPED`，已并入 `docs/SPEC.md`)* | - |
-| Stage 7 | 敏捷规划 | `PENDING` | TAPD / GitHub Milestones & Stories | - |
-| Stage 8 | 敏捷开发与 Bug 闭环 | `PENDING` | 代码仓库 + Tracker 状态 | - |
-| Stage 9 | 上线核对（Release Gate） | `PENDING` | `docs/09_release_gate.md` | - |
-
----
-
-## 3. 开发期实时进度（Stage 8 使用，单线程/并行通用）
-
-- **当前 Milestone**：`待开始`（基线 Commit SHA：`待记录`，供里程碑审查 `--diff` 使用）
-- **未决高级分歧（待用户裁决）**：`无`
-
-| Story / Issue | 风险等级 | 执行者（Lead/Worker） | 分支 / Worktree | 任务基线 SHA | 失败对象与轮次 | 状态 | 阻塞 / 交付进度 / 备注 |
-| :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| `无` | - | - | - | - | `无` *(格式：`<项>: <轮次>/3`)* | - | - |
-
-> **对账规则**：外部 Tracker 与本表不一致时，以**已落地 Git 提交历史 + Tracker 真实状态**为准先核对再续接，防止交付中途失败后重复提交或重复建 PR。
-
----
-
-## 4. Spec 变更日志（开发期回流记录）
-
-| 日期 | 涉及权威文档 | 变更摘要 | 是否经用户确认 |
+| 步骤 | 步骤名称 | 状态 | 产物 / 目标 |
 | :--- | :--- | :--- | :--- |
-| - | - | - | - |
+| Step 0 | 开局定调与环境确认 | `待开始` | 确认 `PROJECT_STATE.md`，按 F5 跑通内置 2D 示例 |
+| Step 1 | 写下《游戏点子一页纸》 | `待开始` | `docs/01_game_pitch.md` *(完整小游戏按需加 `docs/02_game_plan.md`)* |
+| Step 2 | 用色块跑通核心玩法（灰盒） | `待开始` | 方块/圆形跑通核心操作、胜负判定与重来 |
+| Step 3 | 做出完整一小段（菜单/音效/素材） | `待开始` | 切入主菜单、暂停、音量设置、结算与免费素材 |
+| Step 4 | 调手感与打包分享 | `待开始` | `data/game_tuning.tres` 调优 + `docs/03_release_checklist.md` + 导出包 |
+
+---
+
+## 3. 存档点与安全状态（严禁混为一谈）
+
+| 状态类型 | Commit SHA | 时间 | 说明 |
+| :--- | :--- | :--- | :--- |
+| **最近一次自动存档（已存档）** | `无` | - | 代码有 Git 提交可恢复（仅代表能回档，不代表玩法正确） |
+| **最近一次自动体检通过** | `无` | - | `verify.ps1` 三段式检查（导入/全量加载/冒烟）全绿 |
+| **最近一次用户试玩确认（可玩基准）** | `无` | - | **用户亲手按 F5 试玩并明确点头确认**的安全回档基准 |
+
+---
+
+## 4. 本轮改动与反馈记录
+
+- **当前正在做的功能**：`无`
+- **用户最近试玩反馈**：`无`
+- **下一步引导动作**：请发送 `“读取 AGENTS.md 和 PROJECT_STATE.md，带我从零开始做游戏（Step 0）”`

@@ -5,3 +5,12 @@
 Thumbs.db
 node_modules/
 .worktrees/
+
+# Godot 4 专用忽略规则
+.godot/
+build/
+export/
+*.tmp
+*.bak
+export_credentials.cfg
+# 注：保留 *.import 与 Godot 4.4+ 脚本 *.uid 以便团队/跨机恢复引用
