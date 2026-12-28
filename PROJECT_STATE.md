@@ -16,6 +16,8 @@
 | **UI 设计工具** | `待选择 (stitch / none)` | L3 默认 `stitch`；L1/L2 填 `none` |
 | **Stitch Project ID** | `待填写 / N/A` | 关联的 Stitch 项目 ID |
 | **标准验证命令** | `待填写` | Stage 6 / M0 锁定（如 `npm test && npm run build`），Stage 8 必跑 |
+| **多 Agent 角色绑定** | `待确认（Stage 0 填写）` | 填写本机 `agent-cast` 成员名及已授权备选顺位（示例：`Lead: antigravity \| Advisor: astra → opus \| Worker: sol, neon`）；未确认前不自动外发 |
+| **并行与审计策略** | `并发上限: 2 \| 审计: 按风险分级` | L1 填 `单线程 / 按需`；L2/L3 见 `WORKFLOW.md` 第五节 |
 
 ---
 
@@ -38,11 +40,16 @@
 
 ---
 
-## 3. 开发期实时进度（Stage 8 使用）
+## 3. 开发期实时进度（Stage 8 使用，单线程/并行通用）
 
-- **当前 Milestone**：`待开始`
-- **当前 Story / Issue**：`无`
-- **阻塞项（Blockers）**：`无`
+- **当前 Milestone**：`待开始`（基线 Commit SHA：`待记录`，供里程碑审查 `--diff` 使用）
+- **未决高级分歧（待用户裁决）**：`无`
+
+| Story / Issue | 风险等级 | 执行者（Lead/Worker） | 分支 / Worktree | 任务基线 SHA | 失败对象与轮次 | 状态 | 阻塞 / 交付进度 / 备注 |
+| :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| `无` | - | - | - | - | `无` *(格式：`<项>: <轮次>/3`)* | - | - |
+
+> **对账规则**：外部 Tracker 与本表不一致时，以**已落地 Git 提交历史 + Tracker 真实状态**为准先核对再续接，防止交付中途失败后重复提交或重复建 PR。
 
 ---
 

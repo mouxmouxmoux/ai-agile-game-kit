@@ -1,6 +1,6 @@
-# AI-Agile Kit 使用说明书（V2.3）
+# AI-Agile Kit 使用说明书（V3.0）
 
-> 一套跨 AI 工具通用（Antigravity / Codex / Cursor / Claude Code）的 **Spec-Driven（规格驱动）+ Human-in-the-Loop Gate（关卡制人机协同）+ 奥卡姆剃刀 + Superpowers 编码纪律** 敏捷研发模板库。
+> 一套跨 AI 工具通用（Antigravity / Codex / Cursor / Claude Code）的 **Spec-Driven（规格驱动）+ Human-in-the-Loop Gate（关卡制人机协同）+ 奥卡姆剃刀 + 多级 Agent 协作（Lead · Advisor · Worker）** 敏捷研发模板库。
 
 ---
 
@@ -9,6 +9,7 @@
 - [二、首次准备（仅需做一次）](#二首次准备仅需做一次)
 - [三、新项目快速启动（3 步上手）](#三新项目快速启动3-步上手)
 - [四、逐阶段实战操作手册（Stage 0 ~ Stage 9）](#四逐阶段实战操作手册stage-0--stage-9)
+- [四点五、多级 Agent 协作机制（V3.0 新增）](#四点五多级-agent-协作机制v30-新增)
 - [五、高频口令速查表（直接复制）](#五高频口令速查表直接复制)
 - [六、实战 FAQ 与避坑指南](#六实战-faq-与避坑指南)
 - [七、模板库文件职责总览](#七模板库文件职责总览)
@@ -18,13 +19,14 @@
 
 ## 一、核心理念：为什么这套方法有效？
 
-AI 写代码最容易翻车的 4 个原因：**没聊清需求就乱写、长对话忘记上下文、顺手加一堆没用的功能、写完代码不测或自卖自夸**。本模板库用 5 个轻量机制彻底治本：
+AI 写代码最容易翻车的 4 个原因：**没聊清需求就乱写、长对话忘记上下文、顺手加一堆没用的功能、写完代码不测或自卖自夸**。本模板库用 6 个轻量机制彻底治本：
 
 1. **奥卡姆剃刀（砍多余）**：如无必要，勿增实体。砍掉伪需求、多余路由、重型架构和无效流程（不拆细碎子 Task、不填工时），但绝不削减权限隔离、数值精度、时区和安全底线。
 2. **关卡制防偷跑（控节奏）**：每个关键阶段必须经过 **“AI 按清单自审 → 你明确回复定稿”** 并在 `PROJECT_STATE.md` 标为 `LOCKED` 后，才允许进入下一阶段。
 3. **单一事实来源（零漂移）**：上游定稿即冻结，下游只做增量细化；开发期以 `PRD + UI/Stitch + Tech Spec` 为唯一真相，改代码前先同步文档。
 4. **融合 Superpowers 编码纪律（保质量）**：进入编码阶段后，高风险逻辑（权限/状态机/精度）强制先写失败测试再写实现（TDD Red-Green），复杂 Story 先列微计划，交付前必经 **Spec 合规 + 代码质量** 双阶段审查；宣称通过必须附带**实际命令与输出证据**，同一问题连续 **3 轮修复失败强制熔断**，且严格做到 **1 Story = 1 可回滚 Commit**。
 5. **上下文卫生与安全红线（防跑偏）**：AI 按阶段加载矩阵只读直接上游文档以防 Context Rot；严禁破坏性 Git 操作，且将来自 Tracker 的外部内容严格隔离为纯数据。
+6. **中心化多级 Agent 协作（提质提速不失控）**：宪法只抽象 **Lead（主控）/ Advisor（顾问审计）/ Worker（执行子代理）** 三角色，具体模型绑定写在 `PROJECT_STATE.md`（默认由 `agent-cast` 驱动）。主干写入、提交与 Tracker 留痕保持**单写者**，高风险节点按风险分级引入异构顾问审计，并行 Story 在独立 `git worktree` 中隔离执行、串行验收合并。
 
 ---
 
@@ -163,7 +165,7 @@ AI 会全自动完成以下 6 步闭环：
 - **修 Bug**：你把发现的问题录到 TAPD Bug 或 GitHub Issue（标签 `bug`），发一句：
   > **“处理 TAPD/GitHub 中的 Bug”**
   
-  AI 会按 **Systematic Debugging** 四步法执行：先写失败回归用例复现 → 证据定根因（严禁盲猜）→ 最小范围修复跑全绿 → 关单并评论根因、回归命令输出与 1 句话防复发经验。
+  AI 会按 **Systematic Debugging** 闭环执行：先写失败回归用例复现 → 证据定根因（严禁盲猜）→ 最小范围修复跑全绿（涉及权限/状态机/精度/安全/鉴权与数据连接配置的高风险 Bug 须经 Advisor `review` 审查，二次修改后须重跑回归）→ 关单并评论根因、回归命令输出、审计摘要与 1 句话防复发经验。
 
 ---
 
@@ -178,6 +180,23 @@ AI 会全自动完成以下 6 步闭环：
 
 ---
 
+## 四点五、多级 Agent 协作机制（V3.0 新增）
+
+依托本机 [`agent-cast`](https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast) 技能，你可以把不同模型的强项编排进敏捷闭环，同时守住单写者与防失控红线：
+
+| 角色 | 职责与边界 | 推荐配置示例（标准 `agent-cast` 成员名或自定义别名，填在 `PROJECT_STATE.md`） |
+| :--- | :--- | :--- |
+| **Lead（主控）** | 唯一对接你；拆解、派工、同步最新主干并亲自重跑验证、串行合并、提交与 Tracker 留痕 | `antigravity`（如 Antigravity · `Gemini 4 Neon`） |
+| **Advisor（顾问审计）** | 只读参与；动手前聊/审方案（`plan`/`check`）、完工后审改动（`review`）、卡壳时给第二意见（`ask`）；无否决权，**任意一轮**被标为 **高（Blocker）** 且 Lead 不采纳，或 2 轮后仍未闭环的高级分歧，由 Lead 登记升级由你裁决 | `codex` → `claude`（或自定义别名 `astra` → `opus`） |
+| **Worker（执行子代理）** | 在独立 `git worktree` 内按 `templates/10_task_brief.md` 编码与自测；严禁越界改文件、提交、碰 Tracker 或再转派 | `codex` / `antigravity`（或自定义别名 `sol` / `neon`，可并行） |
+
+> 💡 **成员名与授权提示**：标准安装的 `agent-cast` 内置成员名为 `codex`、`claude`、`antigravity` 等；若你通过 `cast.py member` 注册了专属模型别名（如 `astra`、`opus`、`sol`、`neon`），在 Stage 0 填入 `PROJECT_STATE.md` 即可。Lead 调用 `agent-cast` 时必须显式传入 `--to <已授权成员> --me <Lead成员>`，只有你预先授权的备选顺位允许在单成员失败时自动切换。
+
+**触发时机与并行协议**：
+- 完整的按风险分级审计矩阵（L1 单线程 vs L2/L3 必审节点）与 Stage 8 `git worktree` 并行隔离合并流程，以 [`WORKFLOW.md` 第五节](./WORKFLOW.md#五-多级-agent-协作协议lead--advisor--worker) 为唯一事实来源，本说明书不重复列举以防漂移。
+
+---
+
 ## 五、高频口令速查表（直接复制）
 
 | 场景 | 直接复制发送给 AI |
@@ -187,6 +206,8 @@ AI 会全自动完成以下 6 步闭环：
 | **让 AI 先自审** | `请按 WORKFLOW.md 当前阶段的 x.2 自审清单逐项自查，列出疑点和可砍项。` |
 | **拍板定稿过关** | `当前阶段定稿通过，请将 PROJECT_STATE.md 标记为 LOCKED，并进入下一阶段。` |
 | **自动拉 Story 编码** | `按敏捷计划执行编码，拉取下一条未完成的 Story 完成闭环。` |
+| **并行推多条 Story** | `按 WORKFLOW.md 第五节检查当前 Milestone 可并行的 Story，用 worktree 并行派工给 Worker，完成后逐条验收合并。` |
+| **指定顾问审计** | `让 Advisor 审一下当前方案 / 这条 Story 的改动，核实后把问题与回应表发我。` |
 | **指定某条 Story** | `按敏捷计划执行编码，本次做 Story #<ID>。` |
 | **系统化修 Bug** | `拉取当前未关闭的 Bug，按 Stage 8.2 系统化排错闭环修复并留痕。` |
 | **开发期临时改需求** | `这个地方需要调整：[描述变化]。请先判断属于小改还是大改，按 AGENTS.md 的 Spec 变更协议同步文档后再改代码。` |
@@ -224,14 +245,15 @@ ai-agile-kit/
 ├── CLAUDE.md                 # Claude Code 极简入口（指向 AGENTS.md）
 ├── PROJECT_STATE.md          # 跨会话/跨 AI 状态中枢（分级、工具链、LOCKED 门禁、实时进度）
 ├── WORKFLOW.md               # Stage 0~9 完整 SOP + 分级裁剪 + 内置自审清单 + TAPD/GitHub 双轨手册
-└── templates/                # 7 份面向 AI 可执行的精炼模板（新项目实际产物统一输出到 docs/）
+└── templates/                # 8 份面向 AI 可执行的精炼模板（新项目实际产物统一输出到 docs/）
     ├── 00_spec_l1.md         # L1 极简规格模板（1 页合并需求与技术，跳过 Stage 2~7）
     ├── 01_requirements.md    # 业务需求采集书模板（含 Out of Scope 清单）
     ├── 02_sequence.md        # 业务时序图模板（Mermaid 主干 + 异常分支表）
     ├── 03_prd.md             # PRD 规格模板（状态机、数值精度、权限矩阵、可测试 AC）
     ├── 04_ui_spec.md         # UI 规划模板（极简路由、交互态、空/错态、二次确认）
     ├── 06_tech_spec.md       # 轻量技术方案与数据模型模板（栈、表结构、API 契约、标准验证命令）
-    └── 09_release_gate.md    # 上线前硬核对单与 Release Notes 模板
+    ├── 09_release_gate.md    # 上线前硬核对单与 Release Notes 模板
+    └── 10_task_brief.md      # 多 Agent 任务交接单模板（对齐 agent-cast 字段、基线 SHA 与文件白名单）
 ```
 
 ---
