@@ -6,7 +6,7 @@
 
 ## 一、 Godot 版本与核心红线
 
-1. **只用 GDScript（Godot 4.x）**：推荐 **Godot 4.3+**（支持单线程 Web 导出与 `--quit-after`；`--quit-after` 至少需要 **4.2+**，不可假设 Godot 4.0/4.1 具备相同 CLI 参数）。
+1. **只用 GDScript（Godot 4.x）**：最低与推荐基线统一为 **Godot 4.3+**（与 `starter/project.godot` 的 `config/features` 对齐，完整支持 `--quit-after` 冒烟与单线程 Web 导出；不可假设 4.0/4.1 具备相同 CLI 参数）。
 2. **严禁 Godot 3 旧语法（禁用清单）**：
 
 | Godot 3 禁用写法 | Godot 4 正确写法 |
@@ -47,6 +47,7 @@
    - 任何时候点“重开”或“返回主菜单”，必须显式执行 `get_tree().paused = false` 并重置 `GameState` 局内变量。
 3. **体检模式隔离**：
    - 命令行带 `--test-smoke` 时，禁用任何写入 `user://` 真实存档/设置的逻辑，防止自动化检查覆盖玩家自己的最高分或音量配置。
+   - 任何替换主场景的玩法场景都须在 `GameState.is_smoke_test` 为真且初始化完成后打印一行以 `[SMOKE_OK]` 开头的日志。Step 3 以主菜单作为入口时，主菜单在体检模式下会自动执行一次“开始游戏”，体检仍要求玩法场景自己打印标记。
 
 ---
 
@@ -71,3 +72,4 @@
    - Godot 4.3+ 支持关闭线程支持（Single-threaded Web Export），无需配置复杂的 COOP/COEP 跨源隔离响应头，适合 itch.io 或普通静态托管；
    - 不可直接双击本地 `.html` 运行，试玩时必须用本地 HTTP 服务（例如在导出目录运行 `python -m http.server 8080` 后访问 `http://localhost:8080`）。
 3. **引擎许可声明**：按 Godot 官方许可要求，发布游戏时必须在说明文档或“关于/制作人员”页面保留 Godot 引擎版权声明或官方许可链接（`https://godotengine.org/license/`）。
+4. **骨架 MIT 许可声明**：导出并分发基于本骨架的游戏时，须随发布包一并保留根目录 `LICENSE` 中的 MIT 版权和许可声明。

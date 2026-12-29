@@ -19,18 +19,25 @@
 
 ### 第 1 步：准备工具
 1. **安装 Godot 4（推荐 4.3 或以上版本，标准版即可，不需要 .NET 版）**：去 [Godot 官网](https://godotengine.org/download/) 下载解压即可使用，无需安装。
-2. **打开本模板目录**：用你惯用的 AI 编程工具（Antigravity / Claude Code / Cursor / Codex）打开本仓库目录。
+2. **获取游戏版模板**。装有 Git 时，在你准备放游戏的文件夹里运行：
 
-### 第 2 步：在 Godot 里先玩一下自带示例（确认环境正常）
-1. 打开 Godot → 点击 **“导入（Import）”** → 选中本仓库下的 `starter/project.godot` → 点击 **“导入并编辑”**。
-2. 进入编辑器后，直接按键盘 **F5**（或点击右上角 **▶ 播放按钮**）。
-3. 用方向键或 `WASD` 移动蓝色小方块去碰黄色目标块——如果能动、能加分、能重来，说明你的电脑环境完全正常！
+   ```powershell
+   git clone -b gamedev https://github.com/mouxmouxmoux/ai-agile-kit.git
+   ```
 
-### 第 3 步：对 AI 说出第一句话
+   也可以在 GitHub 仓库页面选中 **gamedev** 分支，点 **Code → Download ZIP** 后解压，再请 AI 在解压目录用 `git init -b gamedev` 建立本地存档，并协助存下起始版本。
+3. **打开模板目录**。用你惯用的 AI 编程工具打开克隆或解压出来的文件夹。
+
+### 第 2 步：让 AI 带你完成 Step 0
 在 AI 对话框发送：
 > **“读取 AGENTS.md 和 PROJECT_STATE.md，带我从零开始做游戏（Step 0）。”**
 
-之后你只需要回答几个大白话问题，跟着提示一步步试玩和提意见就行。
+回答 4 个小问题，确定做什么游戏、选 2D 还是 3D、做多大、发到哪里。然后由 AI 检查 Godot、把项目改成你的游戏名（让它有自己的存档目录），并运行完整体检。
+
+### 第 3 步：体检通过后试玩示例
+1. 打开 Godot 项目管理器，点击 **“导入（Import）”**，选择 `starter/project.godot` 后点击 **“导入并编辑”**。
+2. 进入编辑器后按 **F5**，用方向键或 **WASD** 移动蓝色方块去碰黄色目标。
+3. 碰够目标后点 **“再来一局”**，把移动、加分和重开的结果告诉 AI。
 
 > **Windows 提示**：如果 AI 运行 `verify.ps1` 时遇到 PowerShell 执行策略拦截，只需让 AI 使用 `powershell -ExecutionPolicy Bypass -File starter/tools/verify.ps1` 即可，无需改动系统安全设置。
 
@@ -48,6 +55,8 @@
 | **改乱了想反悔** | `刚才改乱了，保留我刚刚调的数值，帮我安全退回上一个能玩的版本。` |
 | **换上好看的素材** | `核心玩法差不多了，带我进入 Step 3，接上菜单、音效和免费素材。` |
 | **准备发给朋友玩** | `带我进入 Step 4，把游戏导出成 Windows 版（或网页版）。` |
+
+回档前，**请先在 Godot 编辑器按 Ctrl+S 保存当前界面（或确认没有未保存修改）**。Git 只能备份磁盘上已经保存的内容。AI 会先用 `git stash push -u -m "backup-before-rollback"` 暂存当前改动，再恢复到你最近确认好玩的版本。随后 AI 会从备份取回最新的 `PROJECT_STATE.md`，并按你的要求取回 `starter/data/game_tuning.tres`，最后在看板记下恢复到了哪版、备份在哪。
 
 ---
 
@@ -81,4 +90,4 @@ ai-agile-kit/
 ## 六、 版权与开源协议
 
 - **版权所有**：Copyright © 2026 [mouxmouxmoux](https://github.com/mouxmouxmoux/ai-agile-kit)
-- **开源协议**：本项目基于 [MIT License](./LICENSE) 开源。你可以自由地使用、修改并用于你自己的个人或商业独立游戏项目。
+- **开源协议**：本项目基于 [MIT License](./LICENSE) 开源。你可以自由地使用、修改并用于你自己的个人或商业独立游戏项目。分发基于本骨架的游戏时，请一并附上根目录的 `LICENSE`。

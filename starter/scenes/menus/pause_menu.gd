@@ -2,9 +2,6 @@ extends Control
 ## 暂停菜单（process_mode = PROCESS_MODE_ALWAYS）。
 ## 按 Esc 切换暂停；离开时确保复位暂停状态。
 
-const MAIN_MENU_PATH: String = "res://scenes/menus/main_menu.tscn"
-
-
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
@@ -55,10 +52,11 @@ func _build_ui() -> void:
 	restart_btn.pressed.connect(_on_restart_pressed)
 	vbox.add_child(restart_btn)
 
-	var menu_btn := Button.new()
-	menu_btn.text = "返回主菜单"
-	menu_btn.pressed.connect(_on_menu_pressed)
-	vbox.add_child(menu_btn)
+	if GameState.has_main_menu():
+		var menu_btn: Button = Button.new()
+		menu_btn.text = "返回主菜单"
+		menu_btn.pressed.connect(_on_menu_pressed)
+		vbox.add_child(menu_btn)
 
 
 func _on_resume_pressed() -> void:
@@ -75,4 +73,4 @@ func _on_restart_pressed() -> void:
 func _on_menu_pressed() -> void:
 	visible = false
 	GameState.reset_run()
-	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+	get_tree().change_scene_to_file(GameState.MAIN_MENU_PATH)

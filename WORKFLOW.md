@@ -10,7 +10,7 @@
 
 ```text
 Step 0 开局定调 ──▶ Step 1 点子一页纸 ──▶ Step 2 用色块试玩 ──▶ Step 3 做出完整一小段 ──▶ Step 4 调手感与打包
- (3个问题+F5)        (定玩法与不做)       (核心玩法+存档)       (菜单/音效/免费素材)        (改.tres+导出)
+ (4个问题+F5)        (定玩法与不做)       (核心玩法+存档)       (菜单/音效/免费素材)        (改.tres+导出)
 ```
 
 ---
@@ -24,9 +24,10 @@ Step 0 开局定调 ──▶ Step 1 点子一页纸 ──▶ Step 2 用色块�
   3. 打算做成 **1~3 天玩个乐的小原型**，还是 **1~4 周的完整小游戏**？
   4. 做完后打算 **仅自己电脑玩**、**发 Windows 安装包/压缩包**，还是 **导出网页版**？
 - **AI 后台执行**：
-  1. 运行 `starter/tools/verify.ps1 -CheckEnvOnly`（或按路径探测）检查本机 Godot 版本（推荐 4.3+，若未安装则给出官方下载链接与解压即用的傻瓜步骤）。
+  1. 运行 `starter/tools/verify.ps1 -CheckEnvOnly`，将 Godot 路径和版本写进 `PROJECT_STATE.md`（推荐 4.3+，按需用 `-GodotPath` 指定解压后的程序）。
   2. 将你的游戏名同步写入 `PROJECT_STATE.md` 与 `starter/project.godot` 的 `config/name`（避免不同项目共用同一份存档目录）。
   3. 若选 **网页版** 或 **3D**，提前将渲染器设好并提醒限制（网页版需 `Compatibility` 兼容模式）。
+  4. 运行 `starter/tools/verify.ps1` 完成三段体检，全部通过后再引导用户按 F5。
 - **过关标准**：
   - **你现在能看到**：按提示用 Godot 打开 `starter/project.godot`，按键盘 **F5**，能看到一个可用方向键/WASD 移动的示例方块并拿到目标分。
   - **卡住怎么说**：“我打不开项目 / 找不到 Godot / 按 F5 没反应”。
@@ -86,5 +87,5 @@ Step 0 开局定调 ──▶ Step 1 点子一页纸 ──▶ Step 2 用色块�
   3. **打包与真机验证**：
      - **Windows**：提醒在 Godot 首次安装导出模板（Export Templates），导出后**在另一个干净文件夹双击 `.exe` 实测**（确保没漏 `.pck` 文件）。
      - **网页版（Web）**：确认使用 `Compatibility` 模式与单线程导出（Godot 4.3+），AI 提供一行本地静态服务器命令让你在浏览器里实测（不能直接双击 `.html`）。
-  4. **发布前顺手核对**：填写 `templates/03_release_checklist.md`，核对 Godot 引擎官方许可声明和所有用到的素材来源。
+  4. **发布前顺手核对**：按 `templates/03_release_checklist.md` 生成或补全 `docs/03_release_checklist.md`，核对根目录 `LICENSE`、Godot 引擎官方许可声明和所有用到的素材来源。
 - **过关标准**：导出的游戏包在独立文件夹或浏览器里能顺畅玩通一局，没有报错。

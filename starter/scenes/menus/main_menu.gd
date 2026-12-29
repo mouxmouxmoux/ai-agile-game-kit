@@ -10,6 +10,9 @@ var _settings_panel: PanelContainer
 func _ready() -> void:
 	GameState.set_paused(false)
 	_build_ui()
+	if GameState.is_smoke_test:
+		print("[SMOKE_OK] main_menu ready")
+		_on_start_pressed.call_deferred()
 
 
 func _build_ui() -> void:

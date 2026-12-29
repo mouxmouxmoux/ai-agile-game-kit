@@ -1,8 +1,6 @@
 extends Control
 ## 结算弹窗（显示得分与最高分，支持再来一局或返回主菜单）。
 
-const MAIN_MENU_PATH: String = "res://scenes/menus/main_menu.tscn"
-
 var _score_label: Label
 
 
@@ -46,10 +44,11 @@ func _build_ui() -> void:
 	replay_btn.pressed.connect(_on_replay_pressed)
 	vbox.add_child(replay_btn)
 
-	var menu_btn := Button.new()
-	menu_btn.text = "返回主菜单"
-	menu_btn.pressed.connect(_on_menu_pressed)
-	vbox.add_child(menu_btn)
+	if GameState.has_main_menu():
+		var menu_btn: Button = Button.new()
+		menu_btn.text = "返回主菜单"
+		menu_btn.pressed.connect(_on_menu_pressed)
+		vbox.add_child(menu_btn)
 
 
 func _on_game_over(final_score: int) -> void:
@@ -66,4 +65,4 @@ func _on_replay_pressed() -> void:
 func _on_menu_pressed() -> void:
 	visible = false
 	GameState.reset_run()
-	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+	get_tree().change_scene_to_file(GameState.MAIN_MENU_PATH)

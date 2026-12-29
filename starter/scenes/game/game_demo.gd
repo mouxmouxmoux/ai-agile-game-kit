@@ -93,10 +93,16 @@ func _physics_process(delta: float) -> void:
 
 func _respawn_target() -> void:
 	var margin: float = 80.0
-	_target.position = Vector2(
-		_rng.randf_range(margin, ARENA_SIZE.x - margin - TARGET_SIZE.x),
+	var right_edge: float = ARENA_SIZE.x - margin - TARGET_SIZE.x
+	var spawn: Vector2 = Vector2(
+		_rng.randf_range(margin, right_edge),
 		_rng.randf_range(margin, ARENA_SIZE.y - margin - TARGET_SIZE.y)
 	)
+	var player_rect: Rect2 = Rect2(_player.position, PLAYER_SIZE)
+	if player_rect.intersects(Rect2(spawn, TARGET_SIZE)):
+		# 放到离玩家更远的一侧，避免随机重试仍然重叠。
+		spawn.x = right_edge if _player.position.x < ARENA_SIZE.x * 0.5 else margin
+	_target.position = spawn
 
 
 func _on_score_changed(new_score: int) -> void:
