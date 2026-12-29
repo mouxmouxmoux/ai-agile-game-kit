@@ -73,3 +73,29 @@
    - 不可直接双击本地 `.html` 运行，试玩时必须用本地 HTTP 服务（例如在导出目录运行 `python -m http.server 8080` 后访问 `http://localhost:8080`）。
 3. **引擎许可声明**：按 Godot 官方许可要求，发布游戏时必须在说明文档或“关于/制作人员”页面保留 Godot 引擎版权声明或官方许可链接（`https://godotengine.org/license/`）。
 4. **骨架 MIT 许可声明**：导出并分发基于本骨架的游戏时，须随发布包一并保留根目录 `LICENSE` 中的 MIT 版权和许可声明。
+
+---
+
+## 六、 多 AI 协作与 Worker 资源边界（`gamedev-llms` 专用）
+
+当项目开启后台多 AI 协作（详见 `WORKFLOW.md` 附录）时，除遵守上文全部 Godot 4 工程红线外，还须严格执行以下资源与隔离边界：
+
+1. **Worker 文件权限表（白名单外默认禁止）**：
+
+| 文件 / 目录 | Worker 权限 | 原因 |
+| :--- | :--- | :--- |
+| 独立纯逻辑 `.gd`、算法、独立敌人行为脚本（不依赖未定型节点树） | 可按交接单白名单修改 | 边界清晰，易于隔离验证 |
+| 独立回归/玩法校验脚本 | 可按交接单白名单修改 | 可在隔离目录复现与验证 |
+| 文档、玩法建议、素材清单 | 仅返回草稿 | 正式 `docs/` 由 Lead 核实写入 |
+| `.tscn`、`.tres` | **默认禁止** | 节点树、信号、资源与编辑器状态极易冲突 |
+| `starter/data/game_tuning.gd` / `.tres` | **Lead 专管** | 保持单一调参源，防止字段与数值脱节 |
+| `starter/project.godot`、`starter/autoload/` | **Lead 专管** | 涉及主入口、输入映射、全局状态与存档 |
+| `starter/tools/verify.ps1`、`check_all.gd` | **Lead 专管** | 禁止执行者修改体检标准凑绿 |
+| `*.uid`、`*.import` | 严禁手编或随意覆盖 | 须以 Godot 引擎生成结果为准并由 Lead 核对 |
+| `.godot/` | 各 worktree 独立生成，严禁共享或提交 | 引擎导入与编辑器缓存 |
+| `PROJECT_STATE.md`、正式 `docs/`、Git 提交 | **Lead 专管** | 保持单写者与三态存档可信 |
+
+2. **编辑器未保存修改保护**：若用户正在 Godot 编辑器中打开并修改某个 `.tscn` 或 `.tres`（尤其是 `game_tuning.tres`），AI 写入共享文件或执行回档前必须先提醒用户按 `Ctrl+S` 保存并确认磁盘状态，避免 Godot 重新加载覆盖玩家改动。
+3. **`user://` 真实存档隔离与备份保护**：`GameState.gd` 读写 `user://save_data.cfg`，不同 worktree 若使用相同 `config/name` 会指向同一份玩家存档目录，且 Git 回档无法恢复 `user://`。Worker 仅允许运行带 `--test-smoke` 或确认不触碰 `user://` 的校验；涉及真实存档读写或旧存档兼容的专项验证一律由 Lead 串行执行，且**运行前必须先备份玩家现有 `user://save_data.cfg`（或临时隔离配置路径），测试结束后还原原存档**。
+4. **Worktree 目录位置红线**：严禁在 `starter/` 目录内部创建 worktree（否则 Godot 会将其扫描为项目子资源导致重复导入与类冲突）；隔离目录仅允许放在仓库外 `../<repo>-wt/` 或仓库根目录 `.worktrees/`。
+5. **起步示例边界**：`starter/scenes/game/game_demo.gd` 已预加载暂停与结算场景；Step 2 期间允许保留既有骨架能力，但严禁在核心色块玩法获用户确认前主动扩展商店、复杂菜单或全套美术。

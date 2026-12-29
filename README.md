@@ -1,6 +1,8 @@
-# AI-Agile GameDev Kit（零基础 Godot 独立小游戏版）
+# AI-Agile GameDev Kit（Godot 独立小游戏 · 多模型协作版）
 
-> 一套专为**不会编程、也不熟悉 Godot 编辑器**的个人业余爱好者设计的 AI 协作模板库 + 开箱即用起步骨架。**AI 当主程，你当游戏导演。**
+> 一套专为**不会编程、也不熟悉 Godot 编辑器**的个人业余爱好者设计的 AI 协作模板库 + 开箱即用起步骨架。**AI 当主程，你当游戏导演**；在保持零基础五步引导不变的前提下，支持后台接入多模型/子代理做只读把关与按需帮手。
+>
+> 如果你只需要最简洁的**单 AI 模型版本**，请直接切换或克隆 `gamedev` 分支。
 
 ---
 
@@ -19,13 +21,13 @@
 
 ### 第 1 步：准备工具
 1. **安装 Godot 4（推荐 4.3 或以上版本，标准版即可，不需要 .NET 版）**：去 [Godot 官网](https://godotengine.org/download/) 下载解压即可使用，无需安装。
-2. **获取游戏版模板**。装有 Git 时，在你准备放游戏的文件夹里运行：
+2. **获取游戏版模板（多模型协作版）**。装有 Git 时，在你准备放游戏的文件夹里运行：
 
    ```powershell
-   git clone -b gamedev https://github.com/mouxmouxmoux/ai-agile-kit.git
+   git clone -b gamedev-llms https://github.com/mouxmouxmoux/ai-agile-kit.git
    ```
 
-   也可以在 GitHub 仓库页面选中 **gamedev** 分支，点 **Code → Download ZIP** 后解压，再请 AI 在解压目录用 `git init -b gamedev` 建立本地存档，并协助存下起始版本。
+   也可以在 GitHub 仓库页面选中 **gamedev-llms** 分支，点 **Code → Download ZIP** 后解压，再请 AI 在解压目录用 `git init -b gamedev-llms` 建立本地存档，并协助存下起始版本。
 3. **打开模板目录**。用你惯用的 AI 编程工具打开克隆或解压出来的文件夹。
 
 ### 第 2 步：让 AI 带你完成 Step 0
@@ -55,6 +57,8 @@
 | **改乱了想反悔** | `刚才改乱了，保留我刚刚调的数值，帮我安全退回上一个能玩的版本。` |
 | **换上好看的素材** | `核心玩法差不多了，带我进入 Step 3，接上菜单、音效和免费素材。` |
 | **准备发给朋友玩** | `带我进入 Step 4，把游戏导出成 Windows 版（或网页版）。` |
+| **请另一个 AI 把关** | `让另一个 AI 帮我查查现在的玩法和代码有没有隐患。` |
+| **开关多模型协作** | `先关掉（或打开）后台质检，用单 AI 继续做。` |
 
 回档前，**请先在 Godot 编辑器按 Ctrl+S 保存当前界面（或确认没有未保存修改）**。Git 只能备份磁盘上已经保存的内容。AI 会先用 `git stash push -u -m "backup-before-rollback"` 暂存当前改动，再恢复到你最近确认好玩的版本。随后 AI 会从备份取回最新的 `PROJECT_STATE.md`，并按你的要求取回 `starter/data/game_tuning.tres`，最后在看板记下恢复到了哪版、备份在哪。
 
@@ -67,6 +71,7 @@
 - **2D / 3D 美术与 UI 图标**：[Kenney.nl](https://kenney.nl/assets)（数万个高质量免费素材包，风格统一，直接拖进 `starter/assets/` 就能用）。
 - **3D 材质 / 天空盒 / 模型**：[Poly Haven](https://polyhaven.com/)（全站 CC0）。
 - **复古音效一键生成**：[ChipTone](https://sfbgames.itch.io/chiptone) 或 [jsfxr](https://sfxr.me/)（网页打开，点几下按钮就能生成跳跃、金币、爆炸、激光音效并下载 `.wav`）。
+- **可选多模型后台把关（零门槛、不开也能用）**：如果电脑上装有 `agent-cast` 或你的 AI 工具支持原生只读子代理，Step 0 会顺带问一句是否开启“后台质检”，开启后遇到容易出错的环节（点子防烂尾、胜负重开、跨场景暂停复位、打包前核对）会自动请另一位 AI 只读把关；不开启或未安装任何额外工具时，完全不影响单 AI 正常做完游戏。
 - **可选 AI 辅助（等你熟练后再按需折腾）**：如果需要 AI 直接操作 Godot 编辑器，可配置 `Coding-Solo/godot-mcp`；如果需要 AI 生成像素画，可了解 PixelLab MCP。**首次做游戏完全不需要配置任何 MCP。**
 
 ---
@@ -81,7 +86,7 @@ ai-agile-kit/
 ├── WORKFLOW.md               # Step 0 ~ Step 4 引导式开发手册
 ├── PROJECT_STATE.md          # 游戏进度看板与安全存档记录
 ├── GODOT.md                  # Godot 4 避坑指南（给 AI 看，你不用管）
-├── templates/                # 3 份精简游戏文档模板（点子一页纸 / 计划 / 发布核对）
+├── templates/                # 3 份精简游戏文档模板 + 1 份 AI 内部任务交接单（10_task_brief.md）
 └── starter/                  # 开箱即玩的 Godot 4 起步骨架 + 自动体检脚本
 ```
 
