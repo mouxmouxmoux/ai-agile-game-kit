@@ -1,6 +1,8 @@
 # AI-Agile GameDev Kit（零基础 Godot 独立小游戏版）
 
 > 一套专为**不会编程、也不熟悉 Godot 编辑器**的个人业余爱好者设计的 AI 协作模板库 + 开箱即用起步骨架。**AI 当主程，你当游戏导演。**
+>
+> 如需支持多模型/子代理后台只读把关的版本，请切换至 `gamedev-llms` 分支。
 
 ---
 
@@ -22,10 +24,10 @@
 2. **获取游戏版模板**。装有 Git 时，在你准备放游戏的文件夹里运行：
 
    ```powershell
-   git clone -b gamedev https://github.com/mouxmouxmoux/ai-agile-kit.git
+   git clone https://github.com/mouxmouxmoux/ai-agile-game-kit.git
    ```
 
-   也可以在 GitHub 仓库页面选中 **gamedev** 分支，点 **Code → Download ZIP** 后解压，再请 AI 在解压目录用 `git init -b gamedev` 建立本地存档，并协助存下起始版本。
+   也可以在 GitHub 仓库页面点 **Code → Download ZIP** 后解压，再请 AI 在解压目录用 `git init -b main` 建立本地存档，并协助存下起始版本。
 3. **打开模板目录**。用你惯用的 AI 编程工具打开克隆或解压出来的文件夹。
 
 ### 第 2 步：让 AI 带你完成 Step 0
@@ -74,7 +76,7 @@
 ## 五、 文件结构一览
 
 ```text
-ai-agile-kit/
+ai-agile-game-kit/
 ├── README.md                 # 本使用指南（给你看）
 ├── AGENTS.md                 # AI 协作准则（AI 当主程的规矩）
 ├── CLAUDE.md                 # Claude Code 入口（指向 AGENTS.md）
@@ -89,5 +91,5 @@ ai-agile-kit/
 
 ## 六、 版权与开源协议
 
-- **版权所有**：Copyright © 2026 [mouxmouxmoux](https://github.com/mouxmouxmoux/ai-agile-kit)
+- **版权所有**：Copyright © 2026 [mouxmouxmoux](https://github.com/mouxmouxmoux/ai-agile-game-kit)
 - **开源协议**：本项目基于 [MIT License](./LICENSE) 开源。你可以自由地使用、修改并用于你自己的个人或商业独立游戏项目。分发基于本骨架的游戏时，请一并附上根目录的 `LICENSE`。
